@@ -1,0 +1,44 @@
+@media(max-width:1100px){.table-wrap{overflow:visible}table{display:block;min-width:0;white-space:normal}thead{display:none}tbody{display:block}tbody tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);padding:14px 4px}td{border:0;display:block;padding:9px 15px;min-width:0}td:nth-child(1){grid-column:1/-1;order:10}.row-actions{flex-wrap:wrap}.row-action{padding:5px 11px}td:nth-child(2)::before{content:'Enabled';color:var(--muted);font-size:10px;margin-right:12px}td:nth-child(3){text-align:right}td:nth-child(4){grid-column:1/-1;grid-row:1;order:-1}.client-name{font-size:14px}td:nth-child(5)::before{content:'Traffic';display:block;color:var(--muted);font-size:10px;margin-bottom:5px}td:nth-child(6)::before{content:'Speed';display:block;color:var(--muted);font-size:10px;margin-bottom:5px}td:nth-child(6){text-align:right}td:nth-child(7)::before{content:'Remaining';display:block;color:var(--muted);font-size:10px;margin-bottom:5px}td:nth-child(7){text-align:right}td:nth-child(8){grid-column:1/-1}.stats{grid-template-columns:1fr 1fr}.nav-expanded main{margin-left:214px}}
+@media(max-width:1100px){td:nth-child(6),td:nth-child(7){text-align:center}td:nth-child(6)>.speed-live{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:700px){.sidebar{width:56px}.brand{font-size:15px}.brand-mark{font-size:15px}.nav{min-height:40px}.nav>span:first-child{font-size:20px}main{margin-left:56px;padding:0 12px 25px}.nav-expanded .sidebar{width:190px}.nav-expanded main{margin-left:190px}.topbar{height:65px;gap:5px;margin-bottom:17px}.topbar>div{gap:5px}.service-chip{font-size:10px;padding:4px 7px}.version{display:none}.header-actions .secondary{font-size:10px;padding:6px 7px}.text-button{font-size:10px;padding:5px}.heading{margin:20px 0 15px}.heading h1{font-size:20px}.heading p{font-size:10px;max-width:210px}.heading .primary{padding:8px 10px;font-size:11px}.client-summary{gap:7px}.summary-pill{font-size:10px;padding:4px 8px;gap:6px}.table-head{display:block;padding:15px}.table-tools{margin-top:13px}.table-tools input{width:auto;flex:1}.filter-tabs{gap:18px;padding:0 15px}.filter-tabs>span{display:none}.filter-tabs button{font-size:11px}.table-footer{display:block;padding:12px 15px}.table-footer>span{display:block;margin-bottom:3px}.settings-grid{grid-template-columns:1fr}.stats{gap:10px}.stats article{padding:15px}.stats strong{font-size:24px}.stats small{font-size:9px}.field-row{gap:13px}.field-row input,.field-row select{font-size:11px;padding:8px}.settings-card dl{grid-template-columns:80px 1fr}.overview-note{padding:18px}.client-note{max-width:220px}dialog>form{padding:0 18px 18px}form>.dialog-head{margin:0 -18px 18px;padding:14px 18px}.dialog-actions{flex-wrap:wrap}}
+.traffic-detail{display:block;color:var(--muted);font-size:9px;margin-top:5px}.usage{white-space:nowrap}
+
+@media(max-width:1100px){.client-summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.client-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-stat{padding:3px}.summary-value,.summary-value b{font-size:17px}.speed-live{min-width:0;white-space:normal}}
+
+@media(max-width:700px){.table-tools{flex-wrap:wrap}.table-tools select{width:100%;max-width:none;min-width:0}}
+
+@media(max-width:1100px){
+ #view-clients>.client-summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:12px 10px}
+ #view-clients>.client-summary .summary-stat{padding:3px 8px}
+ .manage-toolbar{min-height:44px}
+ .table-tools{gap:6px}
+ .table-tools>input[type=search]{flex:1 1 100%;width:100%;max-width:none}
+ .table-tools>.menu-control>summary.secondary,.table-tools>select#sort-order{flex:1;justify-content:center;min-width:0}
+ .table-tools>select#sort-order{width:auto;max-width:none}
+ table{min-width:0!important;display:block;white-space:normal}
+ thead{display:none}
+ tbody{display:block}
+ tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6px;padding:9px 5px;border-bottom:1px solid var(--line)}
+ .table-wrap tbody td{display:block;height:auto;min-width:0;padding:7px 10px;border:0;text-align:left}
+ .table-wrap tbody td.selection-cell{display:none}
+ .table-wrap tbody td[data-label]:not(.selection-cell):not([data-col=actions])::before{content:attr(data-label);display:block;margin:0 0 4px;color:var(--muted);font-size:10px;font-weight:500}
+ .table-wrap tbody td[data-col=client]{grid-column:1/-1;grid-row:1;order:-2}
+ .table-wrap tbody td[data-col=actions]{grid-column:1/-1;order:20;padding-top:5px}
+ .table-wrap tbody td[data-col=inbounds]{text-align:left}
+ .table-wrap tbody td[data-col=traffic]{grid-column:1/-1}
+ .table-wrap tbody td[data-col=speed],.table-wrap tbody td[data-col=remaining]{text-align:center}
+ .table-wrap tbody td[data-col=duration]{grid-column:1/-1}
+ .table-wrap tbody td[data-col=speed]>.speed-live,.table-wrap tbody td[data-col=speed]>.speed-idle{display:inline-flex;justify-content:center}
+ .table-wrap tbody td.column-hidden{display:none!important}
+}
+@media(max-width:700px){
+ .manage-primary{gap:5px}
+ .manage-toolbar .primary,.menu-control>summary.secondary{font-size:11px}
+ .table-tools>select#sort-order{flex-basis:100%}
+ #view-clients>.client-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #view-clients>.client-summary .summary-stat:nth-child(3){border-right:0}
+ .traffic-line{gap:6px}
+ .traffic-line .usage{min-width:55px;font-size:10px}
+ .traffic-limit{font-size:9px}
+}
