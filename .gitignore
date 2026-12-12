@@ -1,0 +1,12 @@
+.env
+*.key
+*.conf
+*.sqlite*
+*.db
+settings.json
+clients.json
+*.png
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
