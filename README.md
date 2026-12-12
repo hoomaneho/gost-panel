@@ -1,4 +1,8 @@
-# GOST Panel
+# GOST Panel — پنل مدیریت WireGuard برای اوبونتو
+
+**پنل وایرگارد Gost برای Ubuntu Server 22.04 و 24.04**؛ یک پنل متن‌باز و خودمیزبان برای نصب تازه، ساخت کانفیگ و QR، مدیریت حجم و تاریخ انقضا، و به‌روزرسانی از داخل پنل.
+
+راهنما: [شروع نصب](#install) · [راهنمای فارسی نصب پنل وایرگارد](#راهنمای-فارسی)
 
 
 A self-hosted WireGuard server and management panel for a **fresh Ubuntu Server 22.04/24.04**. The installer detects the server's public IPv4, creates a dedicated WireGuard interface, installs the quota/expiry manager and panel, generates a unique admin password, and saves the login details privately on the server.
