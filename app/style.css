@@ -148,3 +148,24 @@ th.selection-cell,td.selection-cell{text-align:center;padding:5px 4px}
 @media(max-width:1100px){.table-tools{flex-wrap:wrap}.table-tools>input[type=search]{width:auto;flex:1;min-width:180px}.table-meta{display:none}table{min-width:1100px}}
 
 .update-banner{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 16px;border:1px solid var(--warning);border-radius:8px;background:var(--surface);color:var(--ink);font-size:12px}.update-banner[hidden]{display:none}.update-banner span{flex:1}.update-banner .primary{padding:7px 12px}.update-banner .text-button{font-size:18px}
+
+
+/* Live overview charts */
+.overview-live-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:12px;margin:12px 0}
+.overview-network,.overview-sockets{padding:17px 18px 15px;min-width:0}
+.traffic-chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.traffic-chart-head>div:first-child{display:flex;flex-direction:column;gap:7px}.traffic-chart-head>div:first-child small{font-size:10px;color:var(--muted)}
+.overview-eyebrow{display:block;color:var(--muted);font-size:9px;letter-spacing:.45px;text-transform:uppercase}
+.traffic-chart-controls{display:flex;align-items:center;justify-content:flex-end;gap:15px;color:var(--muted);font-size:10px;white-space:nowrap}
+.traffic-chart-controls b{color:var(--ink);font-weight:600}.traffic-chart-controls select,.sockets-head select{width:82px;height:29px;padding:4px 8px;font-size:10px}
+.overview-network-chart,.sockets-chart{display:block;width:100%;height:150px;margin:12px 0 0;overflow:visible}
+.overview-network-chart .chart-grid,.sockets-chart .chart-grid{stroke:var(--line);stroke-width:1;stroke-dasharray:3 5}
+.overview-network-chart .chart-baseline,.sockets-chart .chart-baseline{stroke:#8b8b8b;stroke-width:1;opacity:.55}
+.overview-network-chart #network-area{fill:url(#network-fill);opacity:1}.sockets-chart #sockets-area{fill:#1677ff;opacity:.13}
+.overview-network-chart #network-download-line,.sockets-chart #sockets-line{fill:none;stroke:#1677ff;stroke-width:2;vector-effect:non-scaling-stroke}
+.overview-network-chart #network-upload-line{fill:none;stroke:#8b8b8b;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.traffic-chart-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:9px;padding-top:10px}
+.traffic-chart-foot>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:0 12px;border-left:1px solid var(--line)}.traffic-chart-foot>div:first-child{padding-left:0;border-left:0}.traffic-chart-foot>div>span{font-size:9px;color:var(--muted)}.traffic-chart-foot b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.overview-sockets h2{display:flex;align-items:baseline;gap:6px;margin:17px 0 12px;font-size:34px;line-height:1;font-weight:600}.overview-sockets h2 small{font-size:11px;color:var(--muted);font-weight:400}
+.sockets-legend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;font-size:10px;color:var(--muted)}.sockets-legend>span{display:flex;align-items:center;gap:7px}.sockets-legend b{color:var(--ink);font-weight:600}.overview-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#1677ff;flex:none}.overview-dot.gray{background:#777b83}
+@media(max-width:900px){.overview-live-grid{grid-template-columns:1fr}}@media(max-width:700px){.traffic-chart-head{flex-direction:column}.traffic-chart-controls{width:100%;justify-content:space-between;gap:8px}.overview-network-chart,.sockets-chart{height:125px}.traffic-chart-foot>div{padding:0 7px}.traffic-chart-foot b{font-size:11px}.overview-sockets h2{font-size:29px}}

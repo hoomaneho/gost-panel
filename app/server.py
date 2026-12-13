@@ -77,6 +77,21 @@ async def listing(request):
     return web.json_response(result)
 async def speed(request):
     return web.json_response(await bridge({'action':'speed'}))
+def socket_counts():
+    counts={}
+    for path in ('/proc/net/sockstat','/proc/net/sockstat6'):
+        try: lines=pathlib.Path(path).read_text().splitlines()
+        except OSError: continue
+        for line in lines:
+            parts=line.split()
+            if len(parts)<3: continue
+            counts[parts[0].rstrip(':')]=dict(zip(parts[1::2],parts[2::2]))
+    def value(proto,key):
+        try:return int(counts.get(proto,{}).get(key,0))
+        except (TypeError,ValueError):return 0
+    return {'total':value('sockets','used'),'tcp':value('TCP','inuse')+value('TCP6','inuse'),'udp':value('UDP','inuse')+value('UDP6','inuse'),'sampled_at':time.time()}
+async def connection_stats(request):
+    return web.json_response(socket_counts())
 async def update_check(request):
     return web.json_response(await bridge({'action':'update_check'}))
 async def update_start(request):
@@ -101,7 +116,7 @@ def create_app():
         con.execute('create table if not exists failures(ip text not null,at real not null)')
     app=web.Application(middlewares=[protection],client_max_size=8192)
     app['settings']=json.loads(SETTINGS.read_text())
-    app.add_routes([web.get('/',index),web.get('/health',health),web.get('/assets/{name}',asset),web.post('/api/login',login),web.post('/api/logout',logout),web.get('/api/clients',listing),web.get('/api/speed',speed),web.get('/api/update',update_check),web.post('/api/update',update_start),web.post('/api/clients/{action}',change),web.get('/api/client-download/{kind}',download),web.get('/api/client/{name}/{kind}',download)])
+    app.add_routes([web.get('/',index),web.get('/health',health),web.get('/assets/{name}',asset),web.post('/api/login',login),web.post('/api/logout',logout),web.get('/api/clients',listing),web.get('/api/speed',speed),web.get('/api/connection-stats',connection_stats),web.get('/api/update',update_check),web.post('/api/update',update_start),web.post('/api/clients/{action}',change),web.get('/api/client-download/{kind}',download),web.get('/api/client/{name}/{kind}',download)])
     return app
 if __name__=='__main__':
     logging.basicConfig(level=logging.WARNING)
